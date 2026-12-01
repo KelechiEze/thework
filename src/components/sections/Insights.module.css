@@ -1,0 +1,357 @@
+/* Slides up over the pinned illustration, then pins while the tabs cycle. */
+.section {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  height: 320vh;
+  background: #fff;
+  border-radius: clamp(24px, 2.6vw, 44px) clamp(24px, 2.6vw, 44px) 0 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.inner {
+  width: 100%;
+  padding: 0 5.5vw;
+  will-change: transform;
+}
+
+.title {
+  margin: 0 0 clamp(24px, 3vw, 48px);
+  text-align: center;
+  font-size: clamp(32px, 3.6vw, 66px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 37fr 59fr;
+  gap: clamp(10px, 1vw, 18px);
+}
+
+.panel {
+  background: #f8f8f8;
+  border-radius: clamp(14px, 1.4vw, 22px);
+  padding: clamp(14px, 1.3vw, 22px);
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(300px, 33vw, 560px);
+}
+
+.panelTitle {
+  margin: 0 0 clamp(12px, 1.2vw, 20px);
+  font-size: clamp(17px, 1.6vw, 28px);
+  font-weight: 400;
+  color: #111;
+}
+
+/* ── left panel ── */
+
+.box {
+  position: relative;
+  flex: 1;
+  background: #fff;
+  border-radius: clamp(10px, 1vw, 16px);
+  overflow: hidden;
+}
+
+.boxInner {
+  position: absolute;
+  inset: 0;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+  margin-top: clamp(10px, 1vw, 16px);
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: inherit;
+}
+
+.tags {
+  position: absolute;
+  inset: 0;
+}
+
+.tag {
+  position: absolute;
+  padding: 0.3em 0.9em;
+  border: 1.5px solid #222;
+  border-radius: 999px;
+  background: #fff;
+  font-size: clamp(10px, 0.95vw, 16px);
+  white-space: nowrap;
+  color: #111;
+  translate: 0 -50%;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  padding: 7% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+}
+
+.barTrack {
+  flex: 0 0 62%;
+}
+
+.bar {
+  position: relative;
+  height: clamp(16px, 1.45vw, 26px);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff8fc0 0 72%, #ffc3dc 72% 100%);
+  max-width: 100%;
+}
+
+.barValue {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: clamp(8px, 0.65vw, 11px);
+  color: #fff;
+}
+
+.barLabel {
+  font-size: clamp(9px, 0.75vw, 13px);
+  color: #333;
+  white-space: nowrap;
+}
+
+.wave {
+  position: absolute;
+  inset: 0;
+  padding: 5% 4% 4%;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  font-size: clamp(8px, 0.65vw, 11px);
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.chipOn {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.waveSvg {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 25%;
+  width: 92%;
+  height: 52%;
+  overflow: visible;
+}
+
+.tooltip {
+  position: absolute;
+  left: 46%;
+  top: 46%;
+  padding: 0.25em 0.8em;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: clamp(8px, 0.65vw, 11px);
+  white-space: nowrap;
+}
+
+.waveDot {
+  position: absolute;
+  left: calc(4% + 92% * 0.55 - 5px);
+  top: calc(25% + 52% * 0.77 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffd21f;
+  border: 2px solid #fff;
+}
+
+.months {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 7%;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(8px, 0.6vw, 10px);
+  color: #bbb;
+}
+
+/* ── right panel ── */
+
+.perf {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: clamp(12px, 1.4vw, 24px);
+}
+
+.kpis {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.8vw, 12px);
+  padding-top: 6%;
+}
+
+.kpi {
+  flex: 1;
+  max-height: 46%;
+  border-radius: clamp(8px, 0.8vw, 12px);
+  padding: 7% 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpiYellow {
+  background: #ffd21f;
+  color: #111;
+}
+
+.kpiPink {
+  background: #ff6caa;
+  color: #fff;
+}
+
+.kpiLabel {
+  font-size: clamp(8px, 0.62vw, 11px);
+}
+
+.kpiValue {
+  font-size: clamp(22px, 2.5vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.periods {
+  display: flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  font-size: clamp(8px, 0.62vw, 11px);
+  color: #333;
+}
+
+.periods span {
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.periodOn {
+  background: #111;
+  color: #fff;
+}
+
+.plot {
+  position: relative;
+  flex: 1;
+  margin-top: 8%;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ff6caa;
+  border: 2px solid #fff;
+}
+
+.badge {
+  position: absolute;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: clamp(8px, 0.62vw, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .section {
+    height: 360vh;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    min-height: 260px;
+  }
+
+  .tag {
+    font-size: 10px;
+  }
+
+  .perf {
+    grid-template-columns: 34% 1fr;
+  }
+
+  .periods span:nth-child(n + 4) {
+    display: none;
+  }
+}

@@ -1,0 +1,152 @@
+.wrap {
+  position: relative;
+  background: #fff;
+  padding: 4vh 5.5vw 0;
+}
+
+.outer {
+  position: relative;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(360px, 41vw, 720px);
+  background: #6f88ed;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+}
+
+.copy {
+  text-align: center;
+  padding: 0 4vw;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: clamp(22px, 2.5vw, 44px);
+  height: clamp(38px, 2.9vw, 50px);
+  padding: 0 clamp(18px, 1.7vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  color: #fff;
+  font-size: clamp(13px, 0.95vw, 16px);
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #4965c9;
+}
+
+.art {
+  align-self: end;
+  justify-self: center;
+  width: min(30vw, 520px);
+  margin-bottom: -2%;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float svg {
+  display: block;
+  width: 100%;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(22px, 2.6vw, 44px) 0;
+}
+
+.link {
+  position: relative;
+  font-size: clamp(13px, 1vw, 17px);
+  color: #111;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.socials {
+  display: flex;
+  gap: clamp(12px, 1.2vw, 20px);
+}
+
+.social {
+  color: #111;
+  display: grid;
+  transition: transform 0.25s ease;
+}
+
+.social:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 767px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .art {
+    width: 70%;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    justify-content: flex-start;
+  }
+
+  .socials {
+    width: 100%;
+  }
+}

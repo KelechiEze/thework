@@ -1,0 +1,220 @@
+/*
+ * "Stories in Motion" — a scroll-pinned stage. The outer section is tall so
+ * scrolling scrubs the timeline; the stage sticks to the viewport meanwhile.
+ */
+
+.section {
+  position: relative;
+  width: 100%;
+  height: 620vh;
+  background: #f1f1f1;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+/* ───────── Title row: letters + icon train ───────── */
+
+.row {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 43%;
+  translate: -50% -50%;
+  font-size: clamp(40px, 7.4vw, 150px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #111;
+  will-change: transform, opacity, filter;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.space {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.icons {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+}
+
+.icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.78em;
+  height: 0.78em;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.22em;
+  height: 0.05em;
+  border-radius: 99px;
+  background: #111;
+  opacity: 0;
+}
+
+/* ───────── Cards ───────── */
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw, 220px);
+  height: var(--ch, 290px);
+  border-radius: calc(var(--cw, 220px) * 0.07);
+  overflow: hidden;
+  background: #ddd;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 40px -18px rgba(0, 0, 0, 0.45),
+    0 4px 12px -6px rgba(0, 0, 0, 0.25);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  /* hidden until the first layout pass positions it */
+  opacity: 0;
+}
+
+.card svg,
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ───────── Second headline ───────── */
+
+.copy {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 38%;
+  translate: -50% -50%;
+  width: min(92vw, 1100px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(30px, 4.6vw, 84px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #111;
+}
+
+.hline {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  margin: 0 0.12em;
+  will-change: transform, opacity, filter;
+}
+
+.muted {
+  color: #a3a3a3;
+}
+
+.console {
+  display: inline-block;
+  width: 1.02em;
+  height: 1.02em;
+  margin: 0 0.06em;
+  vertical-align: -0.2em;
+  opacity: 0;
+}
+
+.console svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sub {
+  margin: clamp(12px, 1.4vw, 22px) 0 0;
+  font-size: clamp(14px, 1.15vw, 19px);
+  color: #555;
+  opacity: 0;
+}
+
+.btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: clamp(18px, 2vw, 30px);
+  padding: 0.95em 1.5em;
+  border-radius: 12px;
+  background: #151515;
+  color: #fff;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  background: #000;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+.btn svg {
+  transition: transform 0.25s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 767px) {
+  .section {
+    height: 560vh;
+  }
+
+  .row {
+    font-size: clamp(30px, 10.5vw, 64px);
+  }
+
+  .copy {
+    top: 34%;
+  }
+}

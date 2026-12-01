@@ -1,0 +1,69 @@
+.section {
+  position: relative;
+  background: #fff;
+  padding: 6vh 0 16vh;
+}
+
+.title {
+  margin: 0 0 clamp(28px, 3vw, 56px);
+  text-align: center;
+  font-size: clamp(30px, 3.4vw, 62px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(88vw, 66vw + 120px);
+  max-width: 1200px;
+}
+
+.item {
+  border-bottom: 1px solid transparent;
+}
+
+.q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(14px, 1.45vw, 26px) 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: clamp(14px, 1.12vw, 20px);
+  color: #111;
+  text-align: left;
+  cursor: pointer;
+}
+
+.q svg {
+  flex-shrink: 0;
+  color: #555;
+}
+
+.q:hover span {
+  color: #6b2ff0;
+}
+
+.q span {
+  transition: color 0.25s ease;
+}
+
+.a {
+  overflow: hidden;
+}
+
+.a p {
+  margin: 0;
+  padding: 0 0 clamp(14px, 1.4vw, 24px);
+  max-width: 80%;
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.6;
+  color: #666;
+}

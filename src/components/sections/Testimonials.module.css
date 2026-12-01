@@ -1,0 +1,88 @@
+.section {
+  position: relative;
+  background: #fff;
+  padding: 10vh 0 18vh;
+}
+
+.title {
+  margin: 0 0 clamp(36px, 4.5vw, 80px);
+  text-align: center;
+  font-size: clamp(30px, 3.4vw, 62px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1vw;
+  padding: 0 11vw;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vw;
+}
+
+.card {
+  margin: 0;
+  background: #f8f8f8;
+  border-radius: clamp(12px, 1.1vw, 18px);
+  padding: clamp(18px, 1.8vw, 32px);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.25);
+}
+
+.mark {
+  display: block;
+  height: 0.55em;
+  font-size: clamp(36px, 3vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  color: #6928ff;
+}
+
+.text {
+  margin: clamp(10px, 1vw, 16px) 0 clamp(30px, 3.5vw, 60px);
+  font-size: clamp(13px, 0.98vw, 17px);
+  line-height: 1.55;
+  color: #222;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(12px, 0.9vw, 15px);
+}
+
+.name {
+  color: #111;
+}
+
+.role {
+  color: #a3a3a3;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0 6vw;
+    gap: 14px;
+  }
+
+  .col {
+    gap: 14px;
+    transform: none !important;
+  }
+}
